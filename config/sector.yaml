@@ -1,6 +1,6 @@
 # Shared settings for every notebook of the project (kick-off: "config, not hard-coding").
 # Change the values here, not in the notebooks, and bump `version`.
-version: v2
+version: v3
 
 env: PROD                 # TEST while developing, PROD for the final numbers: all steps must use the same
 
@@ -27,6 +27,34 @@ paths:                    # data files on TIP (not committed: bulk PATSTAT extra
   extract_dir: /home/jovyan/progetto/extract               # output of the extraction, one folder per env
   harmonization_dir: /home/jovyan/progetto/harmonization     # output of Step0/3b, one folder per env
   step2_dir: /home/jovyan/progetto/step2
+  step3_dir: /home/jovyan/progetto/step3                     # Step 3 writes present_score.csv here
+  step4_dir: /home/jovyan/progetto/step4                     # Step 4 writes step4_firm_list.csv here
 
 query:
   cpc_prefixes: [B64U, B64C39/024, G08G5/57]
+
+quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 must use the same list
+  min_new_families: 5     # a firm needs >= 5 EP families in the newest years (23 Nov deck: fewer is noise)
+  n_large: 4              # incumbents shown (partners)
+  n_small: 6              # + smaller firms with the best future score (possible targets); 4 + 6 = "8-10 firms" (7 Dec deck)
+  large_min_families: 500 # "large" = >= 500 families in ALL of PATSTAT ("small firms can be bought, large ones only partnered")
+  target_share: 0.20      # "highly cited" = top 20% of its priority year (Tutorial 5 §6.3, Han et al. 2022)
+  citation_window: 3      # H: future value = citations within H years of priority (Theory 6: ~2 ICT, ~5 pharma; drones 3)
+  exclude_names: [OFINNO, INTERDIGITAL]   # patent-licensing firms (not makers, not targets); empty list = none
+
+client:                   # the client of the PW: change this block, not the notebooks, for another client
+  name: LEONARDO
+  patterns: ["%LEONARDO%", "%FINMECCANICA%", "%ALENIA%", "%AGUSTA%", "%SELEX%"]   # SQL LIKE on psn_name; check the printed table
+  exclude: [SELEXIS, SELEXYS, SELEXAGEN, THALES ALENIA, WHITEHEAD, CAZZAROLLI, COLTELLERIE, LEONARDO ENGINEERS]   # false hits
+  countries: [IT, GB, US]                 # applicant countries kept (Leonardo, Leonardo UK, Leonardo DRS)
+  drop_cpc: [A47B, A47C, F16B12]          # families with these codes are another firm (furniture), dropped
+  name_regex: '\b(LEONARDO|FINMECCANICA|ALENIA|AGUSTA\w*|SELEX)\b'   # client entities: never candidates
+  tech_areas:             # CPC subclass (4 characters) or main group; from the PEST and the client profile
+    autonomy & AI: [G05D1, G06N, G06V]
+    traffic / U-space: [G08G5]
+    counter-drone: [F41H11, F41H13]
+    sensors & radar: [G01S]
+    airframe: [B64C, B64U]
+  gap_areas: [autonomy & AI, traffic / U-space, counter-drone]   # areas a target should add
+  home_region:            # countries whose firms qualify for the client's funding rules (EDIP: EU/EEA, PEST row P1)
+    [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE, IS, LI, "NO"]
