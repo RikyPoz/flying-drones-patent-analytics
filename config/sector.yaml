@@ -1,6 +1,6 @@
 # Shared settings for every notebook of the project (kick-off: "config, not hard-coding").
 # Change the values here, not in the notebooks, and bump `version`.
-version: v3
+version: v4
 
 env: PROD                 # TEST while developing, PROD for the final numbers: all steps must use the same
 
@@ -58,3 +58,19 @@ client:                   # the client of the PW: change this block, not the not
   gap_areas: [autonomy & AI, traffic / U-space, counter-drone]   # areas a target should add
   home_region:            # countries whose firms qualify for the client's funding rules (EDIP: EU/EEA, PEST row P1)
     [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE, IS, LI, "NO"]
+
+step1:                    # Step1/1b-FadingAndSecrecy
+  fading:
+    period_years: 5       # two periods of 5 complete years each (Tutorial 1 §5.3: growth of CPC groups between two periods)
+    min_families: 30      # classes with fewer families in the first period are not judged (too small for a trend)
+    levels: [subclass, group]
+    show: 10              # classes shown at each end of the ranking
+  secrecy_players:        # big drone/defense players from market reports and news (Step 1 tab); regex on applicant names; the client is added automatically
+    Baykar: '\bBAYKAR\b'
+    General Atomics: '\bGENERAL ATOMICS\b'
+    Elbit Systems: '\bELBIT\b'
+    Israel Aerospace Industries: '\bISRAEL (AEROSPACE|AIRCRAFT) IND'
+    Northrop Grumman: '\bNORTHROP\b'
+    AeroVironment: '\bAEROVIRONMENT\b'
+    Anduril: '\bANDURIL\b'
+    Turkish Aerospace: '\b(TURKISH AEROSPACE|TUSAS)\b'
