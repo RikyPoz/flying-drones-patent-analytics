@@ -1,0 +1,2 @@
+selected_families,rejected_families,sample_selected,sample_rejected,precision,precision_CI95_low,precision_CI95_high,recall_within_pool,recall_range_low,recall_range_high,F1,relevant_share_in_rejected,rejected_share_CI95_low,rejected_share_CI95_high,to_check_by_hand,estimated_drone_families_kept,estimated_drone_families_lost,tau_filter,prompt_id
+115491.0,0.0,100.0,0.0,0.84,0.7558,0.899,1.0,1.0,1.0,0.913,,,,0.0,97012.44,,-1.0,22e63c620e
