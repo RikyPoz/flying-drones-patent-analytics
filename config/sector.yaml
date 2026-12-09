@@ -1,6 +1,6 @@
 # Shared settings for every notebook of the project (kick-off: "config, not hard-coding").
 # Change the values here, not in the notebooks, and bump `version`.
-version: v4
+version: v5
 
 env: PROD                 # TEST while developing, PROD for the final numbers: all steps must use the same
 
@@ -41,6 +41,11 @@ quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 mu
   target_share: 0.20      # "highly cited" = top 20% of its priority year (Tutorial 5 §6.3, Han et al. 2022)
   citation_window: 3      # H: future value = citations within H years of priority (Theory 6: ~2 ICT, ~5 pharma; drones 3)
   exclude_names: [OFINNO, INTERDIGITAL]   # patent-licensing firms (not makers, not targets); empty list = none
+  not_acquirable:          # firm (name as in Step 0 harmonization) -> why Leonardo cannot buy it; checked by hand 9 Dec
+    AURORA FLIGHT SCIENCES: Boeing subsidiary (acquired 2017)
+    INSITU: Boeing subsidiary (since 2008)
+    ISRAEL AEROSPACE INDUSTRIES: state-owned (Israel)
+    VOLOCOPTER: assets bought by Wanfeng Auto (CN), March 2025
 
 client:                   # the client of the PW: change this block, not the notebooks, for another client
   name: LEONARDO
