@@ -1,15 +1,16 @@
 # Shared settings for every notebook of the project (kick-off: "config, not hard-coding").
 # Change the values here, not in the notebooks, and bump `version`.
-version: v6
+version: v7
 
 env: PROD                 # TEST while developing, PROD for the final numbers: all steps must use the same
+patstat_edition: 2026 Autumn   # check on TIP; the latest citing publication in the extraction is dated 2026-08-19
 
 sector:
   name: Flying drones
 
 years:
   min: 2000               # first priority year (literature evidence: PR #3, literature_start_year_keywords)
-  max: 2025               # last year available in the PATSTAT edition, no family can have a priority year > query_max (2024)
+  max: 2025               # last year covered by the PATSTAT edition (Step 4: citation windows end here); no family has a priority year > query_max (2024)
   truncated: 3            # last years incomplete (18-month publication lag): shaded, excluded from growth
   query_min: 2000    # filing years searched by the 1b query
   query_max: 2024
@@ -30,6 +31,11 @@ paths:                    # data files on TIP (not committed: bulk PATSTAT extra
   step3_dir: /home/jovyan/progetto/step3                     # Step 3 writes present_score.csv here
   step4_dir: /home/jovyan/progetto/step4                     # Step 4 writes step4_firm_list.csv here
 
+harmonization:            # Step0/3b
+  review_top_n: 30        # manual alias review: the top N applicants by families, plus every entity with
+                          # >= quadrant.min_new_families EP families in the newest complete years (rule fixed in advance)
+  ownership: owner at the date of the PATSTAT edition   # subsidiaries are merged into today's group; later changes go in quadrant.not_acquirable
+
 query:
   cpc_prefixes: [B64U, B64C39/024, G08G5/57]
 
@@ -40,10 +46,11 @@ quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 mu
   large_min_families: 500 # "large" = >= 500 families in ALL of PATSTAT ("small firms can be bought, large ones only partnered")
   target_share: 0.20      # "highly cited" = top 20% of its priority year (Tutorial 5 §6.3, Han et al. 2022)
   citation_window: 3      # H: future value = citations within H years of priority (Theory 6: ~2 ICT, ~5 pharma; drones 3)
-  exclude_names: [OFINNO, INTERDIGITAL]   # patent-licensing firms (not makers, not targets); empty list = none
+  exclude_names: [OFINNO, INTERDIGITAL, NOKIA TECHNOLOGIES]   # patent-licensing firms (not makers, not targets); empty list = none
   not_acquirable:          # firm (name as in Step 0 harmonization) -> why Leonardo cannot buy it today; checked by hand 9 Dec
-    # Ownership today (Dec 2026). Step 0/3b groups applicants by ownership at filing, so Aurora and Insitu are inside
-    # Boeing and Airbus Helicopters Deutschland inside Airbus there (final 3b, 161 aliases). Note for the deck:
+    # Ownership today (Dec 2026). Step 0/3b groups applicants by their owner at the date of the PATSTAT edition
+    # (harmonization.ownership), for all years, so Aurora and Insitu are inside Boeing and Airbus Helicopters
+    # Deutschland inside Airbus there; changes after the edition are listed here. Note for the deck:
     # Boeing's portfolio includes Insitu, sold to Archer Aviation in December 2026.
     SKYGRID: owned by Archer Aviation (via Wisk, bought from Boeing, 2026)
     ISRAEL AEROSPACE INDUSTRIES: state-owned (Israel)
