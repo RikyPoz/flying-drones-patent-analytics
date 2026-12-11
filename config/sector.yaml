@@ -1,6 +1,6 @@
 # Shared settings for every notebook of the project (kick-off: "config, not hard-coding").
 # Change the values here, not in the notebooks, and bump `version`.
-version: v7
+version: v8
 
 env: PROD                 # TEST while developing, PROD for the final numbers: all steps must use the same
 patstat_edition: 2026 Autumn   # check on TIP; the latest citing publication in the extraction is dated 2026-08-19
@@ -38,6 +38,7 @@ harmonization:            # Step0/3b
 
 query:
   cpc_prefixes: [B64U, B64C39/024, G08G5/57]
+  core_cpc: [B64U, B64C, G05D1, G08G5]   # wide core PROPOSAL: drones, aircraft, flight control, air traffic
 
 quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 must use the same list
   min_new_families: 5     # a firm needs >= 5 EP families in the newest years (23 Nov deck: fewer is noise)
@@ -53,6 +54,7 @@ quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 mu
     # Deutschland inside Airbus there; changes after the edition are listed here. Note for the deck:
     # Boeing's portfolio includes Insitu, sold to Archer Aviation in December 2026.
     SKYGRID: owned by Archer Aviation (via Wisk, bought from Boeing, 2026)
+    WISK AERO: owned by Archer Aviation (bought from Boeing, December 2026)
     ISRAEL AEROSPACE INDUSTRIES: state-owned (Israel)
     VOLOCOPTER: assets bought by Wanfeng Auto (CN), March 2025
 
