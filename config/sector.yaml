@@ -91,6 +91,12 @@ step1:                    # Step1/1b-FadingAndSecrecy
     Anduril: '\bANDURIL\b'
     Turkish Aerospace: '\b(TURKISH AEROSPACE|TUSAS)\b'
 
+step2:                    # Step2/1-CompetitiveLandscape
+  generic_subfields: [B64C39/02, B64U2101/00]   # generic codes: shown in grey, left out of the median and the top-3
+                          # fastest ("generic drones" is not a subfield; Riky, 10 Dec). B64C39/02: our query code.
+                          # B64U2101/00: the main group "UAVs specially adapted for particular uses or applications"
+                          # (CPC indexing code, 13 direct subcodes), checked 13 Dec
+
 step3:                    # Step3/1-PresentValueScore
   min_families: 10        # families in the scoring window needed for a present score (Tutorial 4: MIN_FAMILIES = 10,
                           # "with 3 families, one citation or one refusal changes a rate completely"); the firm list itself

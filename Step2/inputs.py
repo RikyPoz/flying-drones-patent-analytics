@@ -88,7 +88,13 @@ def load_inputs(extract_dir, harmonization_dir, year_min, year_max):
     records["type"] = records["psn_sector"].map(applicant_type)
     profile = records.groupby("entity_id", sort=False).agg(name=("standardized_name", "first"),
                                                           type=("type", "first"))
-    profile["ctry"] = country
+    # profile["ctry"] = country
+    # Type and country from the 3b entity file, as in Steps 2 (firm list) and 4, so all steps agree (Riky, 10 Dec)
+    entities = pd.read_csv(_need(harmonization_dir / "applicant_entities.csv"),
+                           usecols=["entity_id", "main_sector", "main_country"], dtype="string",
+                           **csv_options).drop_duplicates("entity_id").set_index("entity_id")
+    profile["type"] = entities["main_sector"].reindex(profile.index).map(applicant_type)
+    profile["ctry"] = entities["main_country"].reindex(profile.index).str.strip().replace("", pd.NA)
     links = links.join(profile, on="entity_id", validate="many_to_one").rename(
         columns={"docdb_family_id": "unit_id", "entity_id": "applicant"}
     )
