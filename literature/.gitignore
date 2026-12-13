@@ -1,0 +1,3 @@
+# Raw Scopus exports (full abstracts, licensed through PoliTo): kept locally, not on GitHub.
+# How to re-export them: literature notebook, section 4.
+csv/scopus_20*.csv
