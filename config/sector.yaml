@@ -1,6 +1,6 @@
 # Shared settings for every notebook of the project (kick-off: "config, not hard-coding").
 # Change the values here, not in the notebooks, and bump `version`.
-version: v8
+version: v9
 
 env: PROD                 # TEST while developing, PROD for the final numbers: all steps must use the same
 patstat_edition: 2026 Autumn   # check on TIP; the latest citing publication in the extraction is dated 2026-08-19
@@ -96,6 +96,12 @@ step2:                    # Step2/1-CompetitiveLandscape
                           # fastest ("generic drones" is not a subfield; Riky, 10 Dec). B64C39/02: our query code.
                           # B64U2101/00: the main group "UAVs specially adapted for particular uses or applications"
                           # (CPC indexing code, 13 direct subcodes), checked 13 Dec
+  startup_first_patent_from: 2010   # "new to patenting since": first patent ever (any field, by psn_id) from this year on.
+                          # Start-up (proxy, Step 2 §3b.1) = firm, new to patenting since this year, and < quadrant.large_min_families
+                          # families in all of PATSTAT (the same size rule as the firm list and Step 4).
+  # (first version, 13 Dec: start-up = firm whose first patent ever is from this year on)
+                          # Our proxy for the kickoff's "type (firm, start-up, university)": the course gives no definition;
+                          # 2010 = the start of the scoring window (Step 3), so a start-up is a firm that began patenting within it
 
 step3:                    # Step3/1-PresentValueScore
   min_families: 10        # families in the scoring window needed for a present score (Tutorial 4: MIN_FAMILIES = 10,
