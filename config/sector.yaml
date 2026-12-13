@@ -90,3 +90,8 @@ step1:                    # Step1/1b-FadingAndSecrecy
     AeroVironment: '\bAEROVIRONMENT\b'
     Anduril: '\bANDURIL\b'
     Turkish Aerospace: '\b(TURKISH AEROSPACE|TUSAS)\b'
+
+step3:                    # Step3/1-PresentValueScore
+  min_families: 10        # families in the scoring window needed for a present score (Tutorial 4: MIN_FAMILIES = 10,
+                          # "with 3 families, one citation or one refusal changes a rate completely"); the firm list itself
+                          # comes from Step 2 (quadrant.min_new_families, a different count)
