@@ -38,7 +38,8 @@ harmonization:            # Step0/3b
 
 query:
   cpc_prefixes: [B64U, B64C39/024, G08G5/57]
-  core_cpc: [B64U, B64C, G05D1, G08G5]   # wide core PROPOSAL: drones, aircraft, flight control, air traffic
+  # core_cpc: [B64U, B64C, G05D1, G08G5]   # until 14 Dec: prefix match, so G05D1 also caught G05D11/13/16/17/19 (pressure, temperature, flow control)
+  core_cpc: [B64U, B64C, G05D1/, G08G5/]  # wide core: drones, aircraft, flight control of vehicles (G05D1/), air traffic (G08G5/); the slash stops G05D11.. matching
 
 quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 must use the same list
   min_new_families: 5     # a firm needs >= 5 EP families in the newest years (23 Nov deck: fewer is noise)
