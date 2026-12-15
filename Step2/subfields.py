@@ -3,7 +3,8 @@
 import pandas as pd
 
 
-def subfield_growth(family_cpc, prefixes, last_complete):
+# def subfield_growth(family_cpc, prefixes, last_complete):
+def subfield_growth(family_cpc, prefixes, last_complete, generic=()):
     """Return all subfield counts and the course's three fastest-growing eligible groups.
 
     Each family has one priority year and can contribute once per subfield. Only
@@ -30,7 +31,16 @@ def subfield_growth(family_cpc, prefixes, last_complete):
     counts["growth_pct"] = (counts["recent_families"] / baseline - 1) * 100
     counts = counts.sort_index().sort_values("recent_families", ascending=False, kind="stable")
 
+    # Generic codes of our own query (config step2.generic_subfields): kept in the table as a reference,
+    # but left out of the median and of the fastest three, because "generic drones" is not a subfield.
+    generic_codes = {"".join(str(code).upper().split()) for code in generic}
+    counts["generic"] = counts.index.isin(generic_codes)
     comparable = counts.dropna(subset=["growth_pct"])
+    comparable = comparable.loc[~comparable["generic"]]
     eligible = comparable["recent_families"] >= comparable["recent_families"].median()
     fastest = comparable.loc[eligible].sort_values("growth_pct", ascending=False, kind="stable").head(3)
+    # Old version (generic codes counted like any subfield):
+    # comparable = counts.dropna(subset=["growth_pct"])
+    # eligible = comparable["recent_families"] >= comparable["recent_families"].median()
+    # fastest = comparable.loc[eligible].sort_values("growth_pct", ascending=False, kind="stable").head(3)
     return counts, fastest

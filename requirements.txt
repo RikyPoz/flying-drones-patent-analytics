@@ -8,3 +8,11 @@ pydantic==2.13.5
 PyYAML==6.0.2
 sentence-transformers==6.2.0
 SQLAlchemy==2.0.41
+
+# Added 13 Dec: imported by the notebooks but missing above (Step 1b, 3, 4, literature); versions from pip freeze on TIP
+adjustText==1.4.0
+papermill==2.7.0     # installed by Step3/2-RobustnessCore (%pip), not in TIP's base environment
+requests==2.34.2
+scikit-learn==1.7.1
+scipy==1.16.0
+xgboost==3.4.1

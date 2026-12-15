@@ -1,6 +1,6 @@
 # Shared settings for every notebook of the project (kick-off: "config, not hard-coding").
 # Change the values here, not in the notebooks, and bump `version`.
-version: v7
+version: v9
 
 env: PROD                 # TEST while developing, PROD for the final numbers: all steps must use the same
 patstat_edition: 2026 Autumn   # check on TIP; the latest citing publication in the extraction is dated 2026-08-19
@@ -38,6 +38,8 @@ harmonization:            # Step0/3b
 
 query:
   cpc_prefixes: [B64U, B64C39/024, G08G5/57]
+  # core_cpc: [B64U, B64C, G05D1, G08G5]   # until 14 Dec: prefix match, so G05D1 also caught G05D11/13/16/17/19 (pressure, temperature, flow control)
+  core_cpc: [B64U, B64C, G05D1/, G08G5/]  # wide core: drones, aircraft, flight control of vehicles (G05D1/), air traffic (G08G5/); the slash stops G05D11.. matching
 
 quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 must use the same list
   min_new_families: 5     # a firm needs >= 5 EP families in the newest years (23 Nov deck: fewer is noise)
@@ -53,6 +55,7 @@ quadrant:                 # the firms of the Magic Quadrant: Steps 3, 4 and 5 mu
     # Deutschland inside Airbus there; changes after the edition are listed here. Note for the deck:
     # Boeing's portfolio includes Insitu, sold to Archer Aviation in December 2026.
     SKYGRID: owned by Archer Aviation (via Wisk, bought from Boeing, 2026)
+    WISK AERO: owned by Archer Aviation (bought from Boeing, December 2026)
     ISRAEL AEROSPACE INDUSTRIES: state-owned (Israel)
     VOLOCOPTER: assets bought by Wanfeng Auto (CN), March 2025
 
@@ -88,3 +91,20 @@ step1:                    # Step1/1b-FadingAndSecrecy
     AeroVironment: '\bAEROVIRONMENT\b'
     Anduril: '\bANDURIL\b'
     Turkish Aerospace: '\b(TURKISH AEROSPACE|TUSAS)\b'
+
+step2:                    # Step2/1-CompetitiveLandscape
+  generic_subfields: [B64C39/02, B64U2101/00]   # generic codes: shown in grey, left out of the median and the top-3
+                          # fastest ("generic drones" is not a subfield; Riky, 10 Dec). B64C39/02: our query code.
+                          # B64U2101/00: the main group "UAVs specially adapted for particular uses or applications"
+                          # (CPC indexing code, 13 direct subcodes), checked 13 Dec
+  startup_first_patent_from: 2010   # "new to patenting since": first patent ever (any field, by psn_id) from this year on.
+                          # Start-up (proxy, Step 2 §3b.1) = firm, new to patenting since this year, and < quadrant.large_min_families
+                          # families in all of PATSTAT (the same size rule as the firm list and Step 4).
+  # (first version, 13 Dec: start-up = firm whose first patent ever is from this year on)
+                          # Our proxy for the kickoff's "type (firm, start-up, university)": the course gives no definition;
+                          # 2010 = the start of the scoring window (Step 3), so a start-up is a firm that began patenting within it
+
+step3:                    # Step3/1-PresentValueScore
+  min_families: 10        # families in the scoring window needed for a present score (Tutorial 4: MIN_FAMILIES = 10,
+                          # "with 3 families, one citation or one refusal changes a rate completely"); the firm list itself
+                          # comes from Step 2 (quadrant.min_new_families, a different count)
