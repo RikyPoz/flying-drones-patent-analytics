@@ -1,44 +1,207 @@
-**PWStep0 — Patent Dataset Construction for the Flying Drones Sector**
+# Flying Drones — Patent Analytics & Strategic Scouting
 
-The notebook builds a patent dataset for the flying drones sector using PATSTAT through the EPO Technology Intelligence Platform (TIP). Development currently uses the **TEST environment**, so the focus is on implementing and checking the procedure rather than reporting sector statistics.
+**Innovation Management · Politecnico di Torino · Academic year 2026/2027**
 
-**1. Search definition and application extraction**
+Academic consultancy case for **Leonardo** | EPO PATSTAT / TIP
 
-Applications are identified through three complementary strategies: keywords in titles and abstracts, IPC prefix `B64U`, and CPC prefixes `B64U` and `B64C39/024`. Keyword matching is case-insensitive, while classification symbols are matched by prefix after removing padding spaces.
+## Overview
 
-The three sets of application IDs are combined using OR logic through SQL `UNION`. Bibliographic information, family IDs, earliest filing years, grant indicators, titles and abstracts are retrieved.
+This project investigates the flying-drone technology sector through patent intelligence. Developed as an investment-bank consultancy simulation, it combines data engineering, natural language processing, applicant entity resolution, statistical analysis and machine learning to identify technology trajectories, competitive dynamics and potential acquisition or partnership opportunities for Leonardo.
 
-**2. Data checks and retrieval diagnostics**
+The analysis follows the [project brief](PW_0_kickoff.pdf), connecting patent-level evidence to firm-level technological valuation and strategic assessment. Patent indicators are used as proxies for inventive activity and technological capabilities, rather than as direct measures of revenue, financial value or acquisition feasibility.
 
-Initial checks identify repeated application IDs, invalid family IDs and unavailable years. Each application is assigned flags showing which search strategies retrieved it.
+The results below are taken from the saved notebook outputs in the integrated analytical snapshot (`f246c6a`, configuration `v9`).
 
-Diagnostic functions display full texts, matching keywords and matching classification codes. This helps investigate potentially irrelevant results and refine the search criteria.
+## Contents
 
-**3. Family grouping and manual validation**
+- [Research objectives](#research-objectives)
+- [Analytical pipeline](#analytical-pipeline)
+- [Repository structure](#repository-structure)
+- [Methodology](#methodology)
+- [Results and robustness](#results-and-robustness)
+- [Getting started](#getting-started)
+- [Reproducing the analysis](#reproducing-the-analysis)
+- [Limitations](#limitations)
+- [Academic context and data use](#academic-context-and-data-use)
 
-Retrieved applications are grouped into one row per DOCDB family, preserving links to the matched applications and their retrieval strategies.
+## Research objectives
 
-A reproducible random sample of approximately 100 families is selected for manual validation. Families are assessed as `relevant`, `not relevant` or `uncertain`, with a short explanation. Assessments are saved to a CSV file and can be reloaded. Validation is still in progress.
+1. Characterize the size, growth and geographical distribution of flying-drone patenting.
+2. Identify growing and fading technological segments and interpret appropriability patterns.
+3. Assess inventive concentration, leading applicants and emerging firms.
+4. Evaluate firms' current technological strength and potential future patent impact.
+5. Combine valuation and technology-portfolio evidence to screen strategic opportunities for Leonardo.
 
-**4. Family-member retrieval and dating**
+## Analytical pipeline
 
-Additional available applications belonging to the selected families are retrieved, including members that did not directly match the search. These are stored separately from the original results.
+```mermaid
+flowchart TD
+    L["Literature: scope and keywords"] --> A["Step 0: Patent retrieval and validation"]
+    A --> B["Step 0: Extraction and name harmonization"]
+    B --> C["Step 1: Sector and technology trajectories"]
+    B --> D["Step 2: Competition and firm selection"]
+    B --> E["Step 3: Present Value Score"]
+    B --> F["Step 4: Future Value Score"]
+    D --> E
+    D --> F
+    E --> G["Step 5: Magic Quadrant"]
+    F --> G
+    G --> H["Step 6: Portfolio overlap and strategic assessment"]
+    F --> H
+    B --> H
+```
 
-Each family receives a `priority_year`, calculated as the minimum valid `earliest_filing_year` across its available members. Missing years and PATSTAT’s unavailable-year code are excluded.
+The shared unit of analysis is the DOCDB patent family. Extraction and harmonization provide common data to the downstream analyses; the firm list produced by Step 2 links the valuation stages. Step 5 reads the exported present and future scores; Step 6 uses the selected candidate list, client portfolio and sector extracts to support the strategic assessment.
 
-**5. Applicant extraction and name normalization**
+## Repository structure
 
-Applicants and their countries are retrieved for the applications belonging to the selected families. The results are stored in a separate table linked to the family dataset through docdb_family_id, preserving multiple applicants and applications within each family.
-Applicant names are normalized for whitespace, capitalization and equivalent Unicode characters. PATSTAT standardized names (psn_name) are preferred, with original names used as a fallback. Original values are preserved for traceability. Further organizational disambiguation and subsidiary consolidation remain to be evaluated.
+```text
+.
+├── config/
+│   └── sector.yaml                # Shared parameters and data paths
+├── literature/                    # Scope and keyword justification
+├── Step0/                         # Retrieval, validation and extraction
+│   └── validation/                # Validation records and alias mappings
+├── Step1/                         # Landscape, fading and secrecy
+├── Step2/                         # Competition, screening and PEST
+│   ├── competition.py
+│   ├── inputs.py
+│   └── subfields.py
+├── Step3/                         # Present score and sensitivity analysis
+├── Step4/                         # Future score and predictive evaluation
+├── Step5/                         # Magic Quadrant
+├── Step6/                         # Strategic portfolio comparison
+├── PW_0_kickoff.pdf                # Academic project brief
+├── requirements.txt               # Python dependencies
+└── README.md
+```
 
-**Remaining work**
+Selected analytical files are linked in the execution table below. Temporary drafts and notebook checkpoints are intentionally omitted from the tree.
 
-- **Complete query validation:** finish manual family labelling, summarize relevance assessments and refine the search criteria where necessary. Verify the final selection in PROD.
+## Methodology
 
-- **Complete applicant cleaning:** investigate families without applicant records and unresolved name variants. Document any organizational mappings or subsidiary consolidation.
+### Step 0 — Dataset construction and entity resolution
 
-- **Define the analysis period:** choose the starting year, apply the filter using family-level priority years and flag incomplete recent years.
+The sector population is retrieved from PATSTAT using SQL queries that combine technology classifications (CPC/IPC) and keywords. The literature analysis supports the starting year and search vocabulary. Applications are consolidated at DOCDB family level to reduce repeated counting of the same invention. Semantic relevance is explored using Sentence-BERT and cosine similarity between patent text and the sector description. The production configuration disables the semantic exclusion threshold (`tau_filter: -1.0`), retaining eligible query families, including those without a usable similarity score.
 
-- **Complete supporting data extraction:** retrieve family classification codes beyond those matching the search and prepare citation data for subsequent analyses.
+Relevance is assessed through LLM-based labeling and second-model agreement analysis. Structured extraction retrieves applicant identities, family members, technology classifications, citations, publications and legal-event information.
 
-- **Finalize reproducibility and PROD execution:** export the resulting tables, document configuration and cleaning rules, record the PATSTAT edition and run the pipeline with final checks in PROD.
+Name harmonization combines PATSTAT standardized identities, PSN/person identifiers, Unicode and legal-suffix normalization, distinctive-keyword and fuzzy-string matching, portfolio overlap and reviewed alias mappings. Corporate-group consolidation is applied using the configured ownership convention. This reduces fragmentation of applicant identities and improves the consistency of concentration measures and company-level patent portfolios.
+
+### Step 1 — Sector and technological trajectories
+
+The landscape analysis describes family and application volumes, compound annual growth rates (CAGR), technology composition, filing offices and applicant geography. Fractional counting supports geographic and technological comparisons where multiple assignments occur. Growth and fading are evaluated across complete-year windows, while patenting patterns are interpreted in the context of appropriability and secrecy. Recent incomplete years and missing classifications are treated explicitly.
+
+### Step 2 — Competitive landscape
+
+Competition is assessed using applicant rankings, Herfindahl–Hirschman Index (HHI), concentration ratios (CR4/CR8), inequality measures and entry/disappearance indicators. Shares are based on distinct family–applicant credits; the resulting concentration describes inventive activity, not product-market shares.
+
+Historical PSN-based patent lookup helps distinguish entrants to the sector from applicants new to patenting. A startup proxy combines recent all-field patenting history with a small patent portfolio. CPC subfield growth and sourced PEST analysis complement the competition indicators. Eligible companies are exported to a shared firm list for valuation.
+
+### Step 3 — Present Value Score
+
+Current technological strength is assessed across four dimensions: **influence**, **volume**, **success** and **globalization**. These capture citation impact, sector presence, grant outcomes and the breadth of geographical patent protection. The analysis compares weighted aggregation with Reciprocal Rank Fusion (RRF) and evaluates alternative indicators and weights. The exported score uses equal-weight RRF, year-cohort-normalized citations and a minimum of ten eligible families in the 2010–2020 scoring window. The forward-citation window is three years.
+
+### Step 4 — Future Value Score
+
+Supervised models estimate the probability that a patent family will achieve relatively high citation impact within its priority-year cohort over a three-year outcome window. The final model uses 14 features describing the invention team, patent family, backward citations, scientific references, technological originality, recombination and breadth, including prior-art recency and historical subfield growth (`hot_growth`). Chronological training and testing are used instead of random splitting.
+
+Logistic regression, random forest, support vector machines and boosted trees are compared against family-size, originality, novelty and random-ranking baselines. Rule-based scoring, continuous-target regression, additional text-based features and firm-level models are also evaluated. The final firm score uses `prudent_top3`: the 10th percentile of the mean of the three highest predicted probabilities over 500 resamples of a firm’s newest families, normalized to an average score of 100. This conservative aggregation reduces dependence on a single high-scoring patent. Firm-level forecasting tests do not establish an improvement over patent volume; the firm score is therefore a descriptive indicator of recent invention quality, not a validated firm-level forecast. See the [Step 4 evaluation summary](Step4/README.md).
+
+### Steps 5–6 — Strategic screening
+
+The Magic Quadrant combines Future Score (horizontal axis) and Present Score (vertical axis) to compare established and emerging firms. The separate Step 5 notebook uses a future-score threshold of 100 and the median present score among all scored firms (70.2 in the saved run). Eligibility, ownership and geographic constraints inform candidate screening; firms lacking a reliable present score are identified separately rather than assigned a zero score.
+
+The strategic assessment compares Leonardo’s technology portfolio with candidate portfolios through bidirectional CPC overlap, technology gaps and patent-based VRIO profiles. The overlap matrix addresses the integration paradox: common knowledge may facilitate absorption but also duplicate capabilities. Rarity and imitability are approximated by CPC-group patent shares and competing applicants. These proxies inform acquisition-versus-partnership analysis; organizational capability and actual imitation barriers require separate qualitative evidence. The repository provides screening evidence rather than a finalized acquisition decision.
+
+## Results and robustness
+
+The following indicators are reported by the saved outputs of the integrated main snapshot (`f246c6a`, configuration `v9`). They are not a claim of independent execution.
+
+| Indicator | Saved result |
+| --- | ---: |
+| Selected DOCDB families | 118,448 |
+| Wide Core families | 60,440 (51.0%) |
+| Harmonized applicant entities | 44,604 |
+| Approved alias mappings | 182 |
+| HHI — full / Wide Core | 0.0012 / 0.0015 |
+| CR4 — full / Wide Core | 4.81% / 5.07% |
+| Firms eligible for valuation | 54 |
+| Firms receiving a Present Score | 45 |
+| Best classifier | Logistic regression |
+| ROC-AUC (2016–2019 test) | 0.661 |
+| Average Precision (AP, 2016–2019 test) | 0.340 |
+| Family-size baseline AP | 0.247 |
+| Random-ranking AP | 0.186 |
+| Present Score full/core Spearman correlation | 0.87 (43 jointly scored firms) |
+| Future Score narrow/wide core Spearman correlation | 0.91 / 0.95 |
+| Smaller-firm candidates retained in both core checks | 6 of 6 |
+| Firms displayed / placed in Magic Quadrant | 10 / 7 |
+
+The Wide Core definition (`B64U`, `B64C`, `G05D1/`, `G08G5/`) flags families matching the configured CPC prefixes without removing other families. The narrow definition uses the query CPC prefixes (`B64U`, `B64C39/024`, `G08G5/57`). Core-only comparisons test the sensitivity of the landscape and firm rankings to the technology perimeter. The Future Score robustness exercise reaggregates existing predictions; it is not full model retraining. The six smaller-firm candidates are Beta Air, AutoFlight, Aeronext, Zipline, Wingcopter and Pablo Air. Aeronext is placed among Visionaries, AutoFlight among Leaders and Zipline among Niche Players; Beta Air, Wingcopter and Pablo Air lack a valid present score and remain watchlist candidates. These are screening classifications, not acquisition decisions.
+
+At patent level, the selected model improves AP by approximately 38% relative to the family-size baseline. The additional prior-art recency and `hot_growth` features improve AP from 0.310 (tutorial ingredients) to 0.340 in the reported ablation; the latest-cohort check (2020–2022) reports AP approximately 0.31 and ROC-AUC 0.68. Firm-level evaluation does not establish a statistically reliable improvement over patent-volume baselines.
+
+Relevance estimates (approximately 84% under GPT-based labeling and 60% after the Claude second-model check) describe retrieval quality under different model judgments. ROC-AUC describes predictive discrimination; AP summarizes precision–recall performance; Spearman correlation measures rank agreement. These measures answer different questions and are not interchangeable.
+
+## Getting started
+
+### Prerequisites
+
+Use an authorized EPO Technology Intelligence Platform (TIP) environment with PATSTAT access and a Python/Jupyter kernel supporting `epo.tipdata.patstat.PatstatClient`. Reproducing semantic-scoring and LLM-labeling experiments may require additional compute, authorized data transfer and API credentials. Cached reviewed judgments can be reused where appropriate.
+
+```bash
+git clone https://github.com/RikyPoz/flying-drones-patent-analytics.git
+cd flying-drones-patent-analytics
+python -m pip install -r requirements.txt
+```
+
+Install packages within the intended environment and follow the notebook-specific setup cells where needed. In this snapshot, `cleanco`, `rapidfuzz` and `shap` are not listed in [requirements.txt](requirements.txt); check that the final environment provides them. The dependency file does not replace the managed TIP/PATSTAT client.
+
+### Configuration
+
+Review [config/sector.yaml](config/sector.yaml) before execution. Configuration `v9` uses PATSTAT 2026 Autumn (as recorded in the YAML), `PROD`, a 2000–2024 filing-query interval, an analysis horizon through 2025, and 2022 as the last complete year. The firm screening period is 2020–2022, requiring at least five recent EP families. The Present Score window is 2010–2020 with at least ten eligible families.
+
+Set data paths to your authorized working directory. Keep TEST and PROD selections, intermediate files and caches separate. Confirm the PATSTAT edition and configuration version for the final run.
+
+## Reproducing the analysis
+
+Run notebooks in dependency order, using a fresh kernel for each stage. The following table reflects the integrated analytical snapshot.
+
+| Stage | Notebook | Main inputs and outputs |
+| --- | --- | --- |
+| Scope | [Literature analysis](literature/literature_start_year_keywords.ipynb) | Scientific literature → scope and keywords |
+| 0 | [Query diagnostics](Step0/1a-QueryDiagnostics.ipynb), [Data preparation](Step0/1b-DataPreparation.ipynb) | PATSTAT/config → candidate families and semantic-scoring input |
+| 0 | [SBERT scoring](Step0/1c_SbertScoring_Colab.ipynb) | Text input → scored file; resume data preparation to create `df_selected.parquet` |
+| 0 | [Validation helpers](Step0/2-DataValidation.ipynb), [PROD validation](Step0/2c-ProdValidation.ipynb), [Second-model check](Step0/2b-LLMHandCheck.ipynb) | Selection and labels → validation tables and agreement estimates |
+| 0 | [Extraction](Step0/3-DataExtractionAndCleaning.ipynb) | Selected families → structured extracts and core flag |
+| 0 | [Name harmonization](Step0/3b-NameHarmonization.ipynb) | Applicant extracts and reviewed aliases → harmonized entity and family links |
+| 1 | [General description](Step1/1-GeneralDescription.ipynb), [Fading and secrecy](Step1/1b-FadingAndSecrecy.ipynb) | Extracts → landscape tables and figures |
+| 2 | [Competitive landscape](Step2/1-CompetitiveLandscape.ipynb) | Extracts, harmonization and [PEST](Step2/PEST.md) → competition indicators and `firms_to_score.csv` |
+| 3 | [Present score](Step3/1-PresentValueScore.ipynb), [Core robustness](Step3/2-RobustnessCore.ipynb) | Firm list and extracts → `present_score.csv` and sensitivity comparisons |
+| 4 | [Future score](Step4/1-FutureScore.ipynb) | Firm list, patent features and present scores → `family_features.parquet`, `future_score.csv`, `step4_firm_list.csv` and citation caches |
+| 4 | [New ingredients](Step4/2-NewIngredients.ipynb), [Evaluation](Step4/3-Evaluation.ipynb), [Firm model](Step4/4-FirmModel.ipynb) | Extracts and Step 4 scores/features → `new_ingredients.parquet`, evaluation and firm-model diagnostics |
+| 5 | [Magic Quadrant](Step5/1-MagicQuadrant.ipynb) | Present and future scores, Step 4 firm list → `quadrant_table.csv` and quadrant figures |
+| 6 | [Acquirer–target overlap](Step6/1-Overlap.ipynb) | Step 4 client portfolio and firm list, extracts and harmonization → `acquirer_target_overlap.csv`, `candidate_profiles.csv` and overlap matrix |
+
+For the validation workflow, run PROD validation before the second-model comparison. The helper notebook is invoked by the validation notebooks. Literature and diagnostic experiments support the chosen retrieval design and do not need to be rerun for every downstream analysis.
+
+### Generated data
+
+The default TIP data root is `/home/jovyan/progetto/`, with environment-specific directories such as `extract/prod`, `harmonization/prod`, `step2/prod`, `step3/prod`, `step4/prod`, `step5/prod` and `step6/prod` (the last two use fallback paths derived from the Step 4 data root). Key harmonization files are `family_applicant_links.csv`, `applicant_entities.csv` and `applicants_harmonized.csv`.
+
+Ensure the firm IDs in `firms_to_score.csv` are consistent with both score tables. Rebuild or validate caches whenever the source population, identifier lookup, configuration or feature methodology changes. Save final outputs and record the actual submission commit (`git rev-parse HEAD`) for reproducibility. Bulk PATSTAT extracts and credentials remain outside version control.
+
+## Limitations
+
+- **Retrieval validation:** LLM judgments are not human ground truth. The second-model estimate is adjusted from a subsample, not an independent population estimate; disagreement does not define a confidence interval for true precision. The saved validation uses an earlier 115,491-family population; its recall refers to the retrieved pool, not all relevant PATSTAT families.
+- **Data coverage:** Publication delays, missing CPC assignments and uneven geographic coverage affect comparisons. Non-core families are not necessarily irrelevant.
+- **Identity resolution:** Unresolved aliases and corporate ownership conventions may affect firm-level indicators.
+- **Predictive validity:** Historical availability of citations and classifications, test-period model selection and limited sample size constrain interpretation of performance. Firm-level tests do not establish predictive gains beyond patent volume, and scores for small portfolios have substantial uncertainty.
+- **Strategic inference:** Patent scores capture only selected dimensions of technological strength. Missing scores reflect insufficient evidence, and business, legal and financial due diligence is necessary before any acquisition decision.
+
+## Academic context and data use
+
+Developed for the Innovation Management course at Politecnico di Torino under Prof. Grazia Sveva Ascione. The work builds on the course tutorials, cited research and EPO PATSTAT resources. The [project brief](PW_0_kickoff.pdf), literature analysis, notebooks, PEST evidence and client profile document the academic and methodological context.
+
+PATSTAT access, reuse and redistribution remain subject to the applicable EPO and course terms. This repository supports an academic consultancy simulation; it does not represent an official investment recommendation or endorsement by Leonardo or the EPO.
