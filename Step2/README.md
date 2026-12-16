@@ -1,62 +1,108 @@
-# Step 2 · Competitive landscape of flying drones
+# Step 2 — Competitive Landscape
 
-Run [1-CompetitiveLandscape.ipynb](1-CompetitiveLandscape.ipynb) on TIP to identify leading patent applicants, measure concentration and entry, compare growing drone subfields and prepare a sourced PEST table. Open the sections in order. The tables and three figures appear under their cells and can be shared through the executed notebook.
+[Project overview](../README.md) · [Analysis notebook](1-CompetitiveLandscape.ipynb) · [Shared configuration](../config/sector.yaml) · [PEST evidence](PEST.md)
 
-This implementation follows the professor’s Step 2 tutorial at commit `f1bca0b`. Section 2 defines applicant attributes, section 3 defines the concentration measures, and section 5 sets out the four sector questions. For the drone project, the inputs to section 5 are the family cohort and applicant identities already published by Step 0. The tutorial’s name-matching exercise and its historical US fuel-cell replication are teaching examples. [Professor’s competitive-landscape notebook](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/tutorial_1/11_competitive_landscape.ipynb) · [Project kickoff, competitive-landscape brief](../PW_0_kickoff.pdf)
+Step 2 examines the structure and evolution of inventive activity in the flying-drone sector. It adapts the course's competitive-landscape methodology to the harmonized patent-family dataset and identifies the companies to be evaluated in the Present and Future Value Score analyses for Leonardo.
+
+## Analytical scope
+
+| Research question | Method |
+| --- | --- |
+| Is inventive activity concentrated or consolidating? | HHI, CR4, CR8, equivalent number of applicants, coefficient of variation, Gini coefficient and Lotka regression. |
+| Who leads and who is entering? | Applicant portfolio rankings, first and last observed sector years, all-field filing history, entry and disappearance rates. |
+| Which firms warrant valuation? | EP patent-family eligibility, client and licensing-firm exclusions, and portfolio-size screening. |
+| Which technological subfields are growing? | CPC subfield growth across consecutive five-year periods. |
+| Which external forces shape the sector? | Source-attributed political, economic, social and technological (PEST) analysis. |
+| Are conclusions sensitive to the sector definition? | Full-dataset versus Wide Core comparison of concentration, leaders, entry and firm eligibility. |
 
 ## Run on TIP
 
-1. Use the **existing TIP checkout that contains the completed run folders**. In its terminal, update the branch that contains your executed Step 0 and Step 1 notebooks.
+Use the current integrated project checkout and the same environment and configuration as Step 0. No historical branch or `PATENT_RUN_ID` is required. See the [root README](../README.md) for shared setup instructions.
 
-   ```bash
-   cd /home/jovyan/flying-drones-phase2a
-   git switch refactor/phase-2a-stabilization
-   git pull --ff-only origin refactor/phase-2a-stabilization
-   ```
+1. Ensure Step 0 data preparation, extraction and name harmonization have completed for the selected environment.
+2. Check [`config/sector.yaml`](../config/sector.yaml). The production configuration (`v9`) uses `env: PROD`, priority years 2000–2025, and treats 2022 as the last complete year. The retrieval query ends in 2024.
+3. Open [`1-CompetitiveLandscape.ipynb`](1-CompetitiveLandscape.ipynb) in TIP, restart the Python kernel and run all cells in order. The notebook requires the project's Python dependencies and the EPO TIP PATSTAT client for historical queries; it also contains an `adjustText` installation cell.
+4. Check the printed coverage, filing-history coverage, firm eligibility and final output path. Save the executed notebook after a successful run.
 
-2. Open `Step2/1-CompetitiveLandscape.ipynb` in a fresh Python kernel and select **Run → Run All Cells**. At the run-ID prompt enter `phase2a-prod-001`. If `PATENT_RUN_ID` is already set, the notebook uses it and prints the environment and run ID. Use the same saved configuration as the original run. The Python kernel needs the project’s pandas, PyArrow, NumPy, matplotlib, SciPy, PyYAML and SQLAlchemy packages and TIP’s installed PATSTAT client.
-3. Check the first outputs. For this production run they should show **PROD**, **106,998 extracted families**, **106,877 families with applicants** and **42,769 applicant entities** across all observed years. The complete-year HHI uses a smaller date window. These are checks against the previous run, not hard-coded inputs.
-4. Allow the first all-field filing-history lookup to finish on TIP. It queries TLS206, TLS207 and TLS201 in batches of up to 5,000 IDs and saves `step2/first_patent_year.parquet` under the run. Later executions verify and reuse that file. The last cell prints the output directory after publishing all tables and figures. Verification reads the saved inputs and can take time for PROD.
+### Inputs and data locations
 
-The notebook can also use a completed TEST run with its original TEST configuration. All relative data paths resolve under `outputs/runs/<env>/<PATENT_RUN_ID>/`. Existing Step 0 receipts link the extract to the selection manifest. Step 2 checks those receipts and writes its own. The full analysis requires the TIP run directory even when the executed notebooks are already visible on GitHub.
+All paths are resolved from the shared configuration, with the environment suffix (`prod` or `test`) where indicated.
 
-## What to read in the results
-
-| Question | What Step 2 computes | How to interpret it |
-| --- | --- | --- |
-| Is patenting concentrated or consolidating? | Sector measures over complete years and consecutive three-year windows. HHI uses shares between 0 and 1. CR4 and CR8 are percentages. The table also gives 1/HHI, sample CV, Gini, and the Lotka slope and p-value. | Increasing HHI and CR4 across comparable windows indicate increasing inventive concentration. The final shorter period is flagged and excluded from the trend plot. |
-| Who leads and who is entering? | The 15 largest applicants across all observed years, with entity ID, display name, type, country, first and last sector years, portfolio size, filing history and review flag. The annual table gives entry, disappearance and families with entrants. | An incumbent first appears in this sector before 2015. New-to-patenting counts use the earliest observed applicant filing in **any** field from 1900 through the configured end year. Check flagged top applicants before drawing conclusions. Verify company age separately before describing a start-up. |
-| Which subfields are growing? | Families per in-scope CPC group over successive five-year periods. With the baseline settings the comparison is **2013–2017 versus 2018–2022**. | Percent growth is defined for a positive earlier count. The top three are chosen among comparable groups whose recent family count reaches the median. New groups remain visible in the full table. Check CPC titles and classification changes when describing the leaders. |
-| Which external forces shape competition? | A four-row PEST table with geography, evidence, competitive implication, date and a primary-source link. | The cited evidence covers European civil drones. Use the stated scope and date, distinguish forecasts from observed outcomes, and check the source before using it in the presentation. [PEST evidence](pest.csv) |
-
-### Counting and coverage
-
-- Each family contributes one credit to **each distinct harmonized applicant** on that family. If A and B share one family and A has one further family, their counts are 2 and 1. The HHI for that example is (2/3)² + (1/3)². Sector HHI includes all applicant types. The code reports the distinct linked families and the sum of applicant credits alongside the index.
-- Step 0 supplies the priority year, PI-filtered cohort and conservative PSN/PERSON entity identity. Equal display names can represent distinct entities. Country is the modal known code across distinct family–entity–country combinations, with lexical order breaking ties. Type follows the tutorial’s PATSTAT sector-label precedence. Missing country stays missing.
-- Entry indicators use one observation per active entity-year. A family with any sector entrant contributes once to the numerator, over the distinct applicant-linked families that year. Early years are left-censored. Disappearance means last observed sector filing and is displayed through **2019** with the baseline configuration. Recent years **2023–2025** are shaded on the annual chart.
-- The all-field lookup uses the published PSN key or, for a missing PSN, the individual PATSTAT person ID. A fallback identity can have fragmented history. The annual table reports missing first-filing years so readers can assess coverage. With partial history, the new-to-patenting count includes confirmed matches only.
-- The CPC analysis includes classified families without applicant links. It matches the original sector prefixes in the selection manifest before grouping codes by the first two subgroup digits, and counts each family once per subfield. A family can contribute to multiple subfields. Small starting counts can produce large percentages.
-
-## Files and sharing
-
-| Location under the run | Contents |
+| Configuration path | Required data |
 | --- | --- |
-| `step2/coverage.csv` | Selection, extraction, applicant, review and CPC coverage |
-| `step2/concentration.csv`, `step2/concentration_windows.csv` | Concentration measures and counts |
-| `step2/top_applicants.csv`, `step2/applicant_ranking.csv` | Top 15 and full ranking, including name-review flags |
-| `step2/entry_exit.csv` | Active applicants, entrants, filing-history coverage and disappearance by year |
-| `step2/cpc_subfields.csv`, `step2/fastest_subfields.csv` | Family counts, growth and the three eligible leaders |
-| `step2/pest.csv` | Source-attributed qualitative table |
-| `step2/concentration_trend.png`, `step2/entry_exit.png`, `step2/subfield_growth.png` | Figures for the presentation |
+| `paths.df_selected` | Selected family population (Parquet). |
+| `paths.extract_dir/<env>/` | `families.parquet`, `tls224_cpc.parquet`, `tls201_appln.parquet`, `tls206_207_persons.parquet`. |
+| `paths.harmonization_dir/<env>/` | `family_applicant_links.csv`, `applicants_harmonized.csv`, `applicant_entities.csv`. |
+| Repository | `Step2/PEST.md` (section 2, PEST v2). |
 
-After the final cell succeeds, **save the notebook** in Jupyter. To let teammates see the cell outputs at this same path on the fork, run the following from the TIP checkout root:
+The configured production data directories are `/home/jovyan/progetto/extract/prod`, `/home/jovyan/progetto/harmonization/prod` and `/home/jovyan/progetto/step2/prod`. The notebook creates the output directory if needed. TEST and PROD inputs must not be mixed.
 
-```bash
-git add -- Step2/1-CompetitiveLandscape.ipynb
-git commit --only -m "Save Step 2 competitive landscape results for PROD" -- Step2/1-CompetitiveLandscape.ipynb
-git push origin refactor/phase-2a-stabilization
-```
+The first historical lookup queries PATSTAT tables TLS206, TLS207 and TLS201 in batches, using positive PSN IDs where available and person IDs otherwise. For harmonized NAME/GROUP entities, the earliest result across mapped identifiers is retained. The notebook reuses `first_patent_year.parquet` after checking applicant IDs; it also caches all-field PSN portfolio sizes. If the identity mapping, source data or lookup rules change, review and regenerate affected caches even when entity IDs remain unchanged. Bulk patent extracts and generated run artifacts remain on TIP.
 
-Share the [Step 2 notebook on the fork](https://github.com/Soroushkhayami/flying-drones-patent-analytics/blob/refactor/phase-2a-stabilization/Step2/1-CompetitiveLandscape.ipynb). The project stores the underlying run artifacts on TIP.
+## Methodology and interpretation
 
-Course material by Grazia Sveva Ascione, Politecnico di Torino, based in part on original European Patent Office training material. This project adapts the course methods for non-commercial teaching and learning. The EPO has not authorised the changes and accepts no responsibility for the correctness of this version. [Course terms](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/LICENSE.md)
+**Concentration.** Each DOCDB family contributes one credit to each distinct harmonized applicant. Shares are normalized by the total number of applicant credits, not the number of unique families. HHI is reported on a 0–1 scale; CR4 and CR8 are percentages. All applicant types are included. Concentration is calculated for complete years and non-overlapping three-year windows; the shorter final period is retained in the table but excluded from the trend plot.
+
+**Applicant dynamics.** Rankings use the full observed period, including incomplete years. Applicant type and country come from `applicant_entities.csv`. Incumbents first appear in the sector before 2015; entrants first appear from 2015 onwards. New-to-patenting measures use the earliest observed filing across all fields. Entry is left-censored at the start of the dataset. Disappearance means last observed sector filing, not firm closure, and is reported only through 2019 under the current configuration.
+
+**Firm selection.** Companies must have at least five published EP patent families dated 2020–2022. Leonardo's own entities and configured patent-licensing firms are excluded. Large firms are the four largest EP drone filers in 2015–2022 or firms whose estimated all-field patent portfolio reaches 500 families. The size estimate uses PSN-level family counts (maximum across selected PSNs meeting the coverage threshold), not a complete consolidated corporate portfolio. Large firms are potential partners; smaller firms are screened as potential targets. The shared `firms_to_score.csv` defines the valuation population for Steps 3 and 4; subsequent eligibility and scoring requirements can reduce the number of firms with valid scores.
+
+**Startup proxy.** A non-GROUP firm is flagged as a startup proxy when its earliest observed all-field filing is from 2010 onwards and its estimated all-field portfolio is below 500 families. This is an operational patent-based proxy, not a verified founding date or company-age measure.
+
+**Technology growth.** Matching sector CPC symbols are grouped by their first two digits after the slash. Each family is counted once per subfield and may belong to multiple subfields. Growth compares 2013–2017 with 2018–2022. The top three require a positive baseline and a recent count at least equal to the eligible median. Generic codes `B64C39/02` and `B64U2101/00` are retained as references but excluded from the median and top-three selection.
+
+**PEST.** The notebook reads the 13-force PEST v2 table directly from [`PEST.md`](PEST.md), retaining sources and geographic scope. Proposed priorities use Impact × Likelihood (each rated 1–3). The repository's older `pest.csv` is not the active input.
+
+## Production results
+
+The following values come from saved Step 2 notebook outputs at commit `f246c6a` (configuration v9), not a new independent execution.
+
+| Indicator | Result |
+| --- | ---: |
+| Extracted families | 118,448 |
+| Families with applicants | 118,208 |
+| Harmonized applicant entities | 44,604 |
+| Family–applicant credits | 141,669 |
+| Families with CPC classifications | 104,947 |
+| HHI, 2000–2022 | 0.0012 |
+| CR4 / CR8, 2000–2022 | 4.81% / 7.26% |
+| Firms selected for valuation | 54 |
+
+### Wide Core robustness
+
+Wide Core is defined by the configured prefixes `B64U`, `B64C`, `G05D1/` and `G08G5/`. The analysis retains the full dataset as its primary population and uses the core subset for sensitivity testing.
+
+| Measure | Full dataset | Wide Core |
+| --- | ---: | ---: |
+| HHI (2000–2022) | 0.0012 | 0.0015 |
+| CR4 (2000–2022) | 4.81% | 5.07% |
+| Families with a sector entrant (2022) | 42.34% | 46.3% |
+
+Eleven of the top 15 applicants remain in both rankings; 49 of 54 selected firms retain at least five recent EP core families. The results support a fragmented inventive landscape under both definitions. The firm-eligibility check evaluates the original list rather than repeating the entire selection procedure.
+
+## Generated outputs
+
+Results are written to `paths.step2_dir/<env>/` (`/home/jovyan/progetto/step2/prod/` in PROD).
+
+| Files | Contents |
+| --- | --- |
+| `coverage.csv` | Family, applicant and CPC coverage. |
+| `concentration.csv`, `concentration_windows.csv` | Overall and period-specific concentration indicators. |
+| `applicant_ranking.csv`, `top_applicants.csv`, `top_entrants.csv` | Applicant rankings and entrant tables. |
+| `entry_exit.csv` | Annual activity, entry, disappearance and coverage. |
+| `cpc_subfields.csv`, `fastest_subfields.csv` | Subfield counts and growth; fastest subfields feed Step 4. |
+| `firms_to_score.csv` | Shared firm list for Steps 3 and 4. |
+| `robustness_core_firms.csv` | Core eligibility comparison for selected firms. |
+| `pest.csv` | Generated PEST v2 evidence table. |
+| `concentration_trend.png`, `entry_exit.png`, `subfield_growth.png` | Presentation figures. |
+| `first_patent_year.parquet`, `psn_size_all_fields_<family_count>.parquet` | Historical PATSTAT lookup caches. |
+
+The helper modules [`inputs.py`](inputs.py), [`competition.py`](competition.py) and [`subfields.py`](subfields.py) implement input validation, concentration and entry calculations, and CPC growth analysis respectively.
+
+## Limitations
+
+Patent concentration is not product-market concentration. Patent-based entry, size and startup indicators depend on database coverage, harmonization and observed filing histories. The firm-size proxy may be affected by co-applicant PSN attribution and incomplete group coverage. Non-core families may still be relevant, including drone applications or records without CPC classifications. Recent filing years are affected by publication delays; growth estimates also depend on starting counts and classification changes. PEST scores are qualitative assessments, not statistical forecasts.
+
+## Academic attribution
+
+This analysis adapts the competitive-landscape tutorial by Grazia Sveva Ascione, Politecnico di Torino, drawing on original European Patent Office training material, for non-commercial teaching and learning. The EPO has not authorised the adaptation and accepts no responsibility for its correctness. See the [course tutorial](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/tutorial_1/11_competitive_landscape.ipynb), [course terms](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/LICENSE.md) and [project kickoff](../PW_0_kickoff.pdf).
