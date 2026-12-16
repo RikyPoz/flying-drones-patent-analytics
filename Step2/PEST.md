@@ -1,7 +1,5 @@
 # PEST – PW Team 2
 
-Dec 5, 2026 · @Rosalina
-
 Flying drones sector · Client: Leonardo · Step 2 input (PEST). Facts are sourced; hypotheses are marked and must be tested with patent data.
 
 ## 1. PEST analysis
@@ -13,11 +11,10 @@ The kickoff deck marks the PEST table as mandatory for Step 2 (PW\_0\_kickoff.pd
 1. Pick 2–3 forces per letter. Each one must change something in the drone sector, not just in the world at large.
 2. Back each force with a primary or reputable source.
 3. Translate each force twice: first its effect on the sector, then whether it is an opportunity (O) or threat (T) for Leonardo.
-4. Rank priority as a team and justify the ranking. This column is your judgment.
 
-## 2. PEST table v2 (team draft, 26 Nov)
+## 2. PEST table v2
 
-Thirteen rows: four by S (Soroush) plus nine by R (Rosa). Priority = Impact × Likelihood, each scored 1–3 with the rubric below; scores are Claude's proposals for the team to re-score. Method: rate impact and likelihood, then multiply ([Umbrex](https://umbrex.com/resources/frameworks/marketing-frameworks/pest-analysis/); [Businessman Talk template](https://cdn.sanity.io/files/z7ogb0wx/production/f5f4a578d1976c8bd7606630407ca927233d3b06.md)).
+Priority = Impact × Likelihood, each scored 1–3 with the rubric below. Method: rate impact and likelihood, then multiply ([Umbrex](https://umbrex.com/resources/frameworks/marketing-frameworks/pest-analysis/); [Businessman Talk template](https://cdn.sanity.io/files/z7ogb0wx/production/f5f4a578d1976c8bd7606630407ca927233d3b06.md)).
 
 | Score | Impact on Leonardo's drone strategy | Likelihood (to \~2030) |
 | --- | --- | --- |
@@ -25,9 +22,9 @@ Thirteen rows: four by S (Soroush) plus nine by R (Rosa). Priority = Impact × L
 | 2 | Material: changes where to invest or whom to buy | Probable: announced, funded or under way |
 | 3 | Decisive: changes whether to enter or acquire | Certain: already law or already happening |
 
-Thresholds: score ≥ 6 = High, 3–4 = Medium, 1–2 = Low. Each member scores independently; use the average and discuss rows with big disagreements.
+Thresholds: score ≥ 6 = High, 3–4 = Medium, 1–2 = Low.
 
-Framework: PEST (team decision, 4 Dec). Legal and regulatory factors (EASA operation categories, small-drone rules) are counted under Political, as the course brief asks for PEST.
+Framework: PEST. Legal and regulatory factors (EASA operation categories, small-drone rules) are counted under Political, as the course brief asks for PEST.
 
 | Letter | Factor | Evidence | Effect on sector | Leonardo: O/T | Impact | Likelihood | Score | Priority | Source | By |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +44,7 @@ Framework: PEST (team decision, 4 Dec). Legal and regulatory factors (EASA opera
 
 ## 3. PEST slide view (tutorial template layout)
 
-Slide version of section 4, in the tutorial's four-column layout: High and Medium rows only, sorted by score. Tags: (O) opportunity, (T) threat, (N) neutral for Leonardo; \[H\]/\[M\] = priority. Evidence and sources stay in section 4 (appendix). \* = source still needed.
+Slide version of section 2, in the tutorial's four-column layout: High and Medium rows only, sorted by score. Tags: (O) opportunity, (T) threat, (N) neutral for Leonardo; \[H\]/\[M\] = priority. Evidence and sources stay in section 2 (appendix).
 
 | P – Political | E – Economic | S – Social | T – Technological |
 | --- | --- | --- | --- |
@@ -56,11 +53,4 @@ Slide version of section 4, in the tutorial's four-column layout: High and Mediu
 | EU drone security plan, counter-UAS (O) \[M\] |  |  |  |
 | Operation categories, Reg. 2019/947 (N) \[M\] |  |  |  |
 
-**Appendix only (Low):** small-drone rules 250 g → 100 g; $100bn defence market claim; civil services forecast €14.5bn; public acceptance of urban drones. **Dropped:** technology access, licensing, patents (no evidence or score in section 4).
-
-## Open items
-
-**Team**
-
-- [ ] Each member scores Impact and Likelihood independently; average, then re-sort the slide (rows falling to Low go to the appendix line)
-- [ ] Agree a one-line takeaway for the slide (e.g. "Opportunities come from funding and demand; threats concentrate on autonomy, where Leonardo is weakest")
+**Appendix only (Low):** small-drone rules 250 g → 100 g; $100bn defence market claim; civil services forecast €14.5bn; public acceptance of urban drones. **Dropped:** technology access, licensing, patents (no evidence or score in section 2).
