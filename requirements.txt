@@ -16,3 +16,8 @@ requests==2.34.2
 scikit-learn==1.7.1
 scipy==1.16.0
 xgboost==3.4.1
+
+# Name harmonization and model explainability
+cleanco==2.3
+rapidfuzz==3.14.7
+shap==0.54.1
