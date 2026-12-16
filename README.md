@@ -8,9 +8,9 @@ Academic consultancy case for **Leonardo** | EPO PATSTAT / TIP
 
 This project investigates the flying-drone technology sector through patent intelligence. Developed as an investment-bank consultancy simulation, it combines data engineering, natural language processing, applicant entity resolution, statistical analysis and machine learning to identify technology trajectories, competitive dynamics and potential acquisition or partnership opportunities for Leonardo.
 
-The analysis follows the [project brief](PW_0_kickoff.pdf), connecting patent-level evidence to firm-level technological valuation and strategic assessment. Patent indicators are used as proxies for inventive activity and technological capabilities, rather than as direct measures of revenue, financial value or acquisition feasibility.
+The analysis follows the course project brief, connecting patent-level evidence to firm-level technological valuation and strategic assessment. Patent indicators are used as proxies for inventive activity and technological capabilities, rather than as direct measures of revenue, financial value or acquisition feasibility.
 
-The results below are taken from the saved notebook outputs in the integrated analytical snapshot (`f246c6a`, configuration `v9`).
+The results below are based on the integrated analytical snapshot (configuration `v9`). The final submission will be identified by the `v1.0-submission` release tag.
 
 ## Contents
 
@@ -71,7 +71,6 @@ The shared unit of analysis is the DOCDB patent family. Extraction and harmoniza
 ├── Step4/                         # Future score and predictive evaluation
 ├── Step5/                         # Magic Quadrant
 ├── Step6/                         # Strategic portfolio comparison
-├── PW_0_kickoff.pdf                # Academic project brief
 ├── requirements.txt               # Python dependencies
 └── README.md
 ```
@@ -116,7 +115,7 @@ The strategic assessment compares Leonardo’s technology portfolio with candida
 
 ## Results and robustness
 
-The following indicators are reported by the saved outputs of the integrated main snapshot (`f246c6a`, configuration `v9`). They are not a claim of independent execution.
+The following indicators summarize the saved analytical outputs under configuration `v9`. They should be checked against the final submitted notebooks before release.
 
 | Indicator | Saved result |
 | --- | ---: |
@@ -202,6 +201,6 @@ Ensure the firm IDs in `firms_to_score.csv` are consistent with both score table
 
 ## Academic context and data use
 
-Developed for the Innovation Management course at Politecnico di Torino under Prof. Grazia Sveva Ascione. The work builds on the course tutorials, cited research and EPO PATSTAT resources. The [project brief](PW_0_kickoff.pdf), literature analysis, notebooks, PEST evidence and client profile document the academic and methodological context.
+Developed for the Innovation Management course at Politecnico di Torino under Prof. Grazia Sveva Ascione. The work builds on the course tutorials, cited research and EPO PATSTAT resources. The course project brief, literature analysis, notebooks, PEST evidence and client profile document the academic and methodological context.
 
 PATSTAT access, reuse and redistribution remain subject to the applicable EPO and course terms. This repository supports an academic consultancy simulation; it does not represent an official investment recommendation or endorsement by Leonardo or the EPO.

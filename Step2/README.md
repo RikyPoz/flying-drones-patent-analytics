@@ -55,7 +55,7 @@ The first historical lookup queries PATSTAT tables TLS206, TLS207 and TLS201 in 
 
 ## Production results
 
-The following values come from saved Step 2 notebook outputs at commit `f246c6a` (configuration v9), not a new independent execution.
+The following indicators were reproduced in the Step 2 execution on 16 December 2026 using the final production dataset (configuration v9, commit `77be18b`). The final submission will be identified by the `v1.0-submission` release tag.
 
 | Indicator | Result |
 | --- | ---: |
@@ -105,4 +105,4 @@ Patent concentration is not product-market concentration. Patent-based entry, si
 
 ## Academic attribution
 
-This analysis adapts the competitive-landscape tutorial by Grazia Sveva Ascione, Politecnico di Torino, drawing on original European Patent Office training material, for non-commercial teaching and learning. The EPO has not authorised the adaptation and accepts no responsibility for its correctness. See the [course tutorial](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/tutorial_1/11_competitive_landscape.ipynb), [course terms](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/LICENSE.md) and [project kickoff](../PW_0_kickoff.pdf).
+This analysis adapts the competitive-landscape tutorial by Grazia Sveva Ascione, Politecnico di Torino, drawing on original European Patent Office training material, for non-commercial teaching and learning. The EPO has not authorised the adaptation and accepts no responsibility for its correctness. See the [course tutorial](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/tutorial_1/11_competitive_landscape.ipynb), [course terms](https://github.com/Soroushkhayami/innovation-management-datascience26/blob/f1bca0b6ab2310d174cd9588c13f144b0e6492f1/LICENSE.md) and the course project brief.
