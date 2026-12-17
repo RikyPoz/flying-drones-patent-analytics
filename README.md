@@ -177,7 +177,7 @@ cd flying-drones-patent-analytics
 python -m pip install -r requirements.txt
 ```
 
-Install packages within the intended environment and follow the notebook-specific setup cells where needed. In this snapshot, `cleanco`, `rapidfuzz` and `shap` are not listed in [requirements.txt](requirements.txt); check that the final environment provides them. The dependency file does not replace the managed TIP/PATSTAT client.
+Install packages within the intended environment and follow the notebook-specific setup cells where needed. The dependencies `cleanco==2.3`, `rapidfuzz==3.14.7` and `shap==0.54.1` are pinned in [requirements.txt](requirements.txt). The dependency file does not replace the managed TIP/PATSTAT client.
 
 ### Configuration
 
