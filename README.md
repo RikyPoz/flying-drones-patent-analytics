@@ -35,20 +35,42 @@ The results below are based on the integrated analytical snapshot (configuration
 ## Analytical pipeline
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"nodeSpacing": 35, "rankSpacing": 45, "curve": "linear"}}}%%
 flowchart TD
-    L["Literature: scope and keywords"] --> A["Step 0: Patent retrieval and validation"]
-    A --> B["Step 0: Extraction and name harmonization"]
-    B --> C["Step 1: Sector and technology trajectories"]
-    B --> D["Step 2: Competition and firm selection"]
-    B --> E["Step 3: Present Value Score"]
-    B --> F["Step 4: Future Value Score"]
+    L["Literature Review<br/>Scope and Keywords"]
+    A["Step 0<br/>Patent Retrieval and Validation"]
+    B["Step 0<br/>Extraction and Harmonization"]
+    C["Step 1<br/>Sector and Technology Trends"]
+    D["Step 2<br/>Competitive Landscape"]
+    E["Step 3<br/>Present Value Score"]
+    F["Step 4<br/>Future Value Score"]
+    G["Step 5<br/>Magic Quadrant"]
+    H["Step 6<br/>Strategic Assessment"]
+
+    L --> A --> B
+    B --> C
+    B --> D
+    B --> E
+    B --> F
     D --> E
     D --> F
-    E --> G["Step 5: Magic Quadrant"]
+    E --> G
     F --> G
-    G --> H["Step 6: Portfolio overlap and strategic assessment"]
+    G --> H
     F --> H
     B --> H
+
+    classDef preparation fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef analysis fill:#CCFBF1,stroke:#0D9488,color:#134E4A
+    classDef valuation fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
+    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef neutral fill:#F1F5F9,stroke:#64748B,color:#334155
+
+    class L neutral
+    class A,B preparation
+    class C,D analysis
+    class E,F valuation
+    class G,H decision
 ```
 
 The shared unit of analysis is the DOCDB patent family. Extraction and harmonization provide common data to the downstream analyses; the firm list produced by Step 2 links the valuation stages. Step 5 reads the exported present and future scores; Step 6 uses the selected candidate list, client portfolio and sector extracts to support the strategic assessment.
@@ -155,7 +177,7 @@ cd flying-drones-patent-analytics
 python -m pip install -r requirements.txt
 ```
 
-Install packages within the intended environment and follow the notebook-specific setup cells where needed. In this snapshot, `cleanco`, `rapidfuzz` and `shap` are not listed in [requirements.txt](requirements.txt); check that the final environment provides them. The dependency file does not replace the managed TIP/PATSTAT client.
+Install packages within the intended environment and follow the notebook-specific setup cells where needed. The dependencies `cleanco==2.3`, `rapidfuzz==3.14.7` and `shap==0.54.1` are pinned in [requirements.txt](requirements.txt). The dependency file does not replace the managed TIP/PATSTAT client.
 
 ### Configuration
 
