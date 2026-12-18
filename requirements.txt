@@ -21,3 +21,6 @@ xgboost==3.4.1
 cleanco==2.3
 rapidfuzz==3.14.7
 shap==0.54.1
+
+# Unit tests of the indicator functions (tests/)
+pytest==8.4.1

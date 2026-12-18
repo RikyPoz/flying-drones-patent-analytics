@@ -1,0 +1,2 @@
+appln_id,docdb_family_id,inpadoc_family_id,appln_auth,appln_nr,appln_kind,ipr_type,appln_filing_date,appln_filing_year,earliest_filing_year,earliest_publn_year,granted,docdb_family_size,nb_citing_docdb_fam,nb_applicants,nb_inventors
+626897773,94736421,626897773,TW,113207454,U,UM,2024-07-11,2024,2024,2024,Y,2,0,1,4

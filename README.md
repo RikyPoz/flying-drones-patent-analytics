@@ -81,6 +81,7 @@ The shared unit of analysis is the DOCDB patent family. Extraction and harmoniza
 .
 ├── config/
 │   └── sector.yaml                # Shared parameters and data paths
+├── data/                          # Data dictionary and a small sample of the extracts
 ├── literature/                    # Scope and keyword justification
 ├── Step0/                         # Retrieval, validation and extraction
 │   └── validation/                # Validation records and alias mappings
@@ -95,6 +96,7 @@ The shared unit of analysis is the DOCDB patent family. Extraction and harmoniza
 ├── Step6/                         # Strategic portfolio comparison
 ├── run_all.py                     # One command: cleaned extracts → all tables and figures
 ├── requirements.txt               # Python dependencies
+├── tests/                         # Unit tests of the indicator functions
 └── README.md
 ```
 
@@ -235,6 +237,16 @@ For the validation workflow, run PROD validation before the second-model compari
 The default TIP data root is `/home/jovyan/progetto/`, with environment-specific directories such as `extract/prod`, `harmonization/prod`, `step2/prod`, `step3/prod`, `step4/prod`, `step5/prod` and `step6/prod` (the last two use fallback paths derived from the Step 4 data root). Key harmonization files are `family_applicant_links.csv`, `applicant_entities.csv` and `applicants_harmonized.csv`.
 
 Ensure the firm IDs in `firms_to_score.csv` are consistent with both score tables. Rebuild or validate caches whenever the source population, identifier lookup, configuration or feature methodology changes. Save final outputs and record the actual submission commit (`git rev-parse HEAD`) for reproducibility. Bulk PATSTAT extracts and credentials remain outside version control.
+
+Every file and column of the extracts and harmonization outputs is described in [data/DATA_DICTIONARY.md](data/DATA_DICTIONARY.md). `data/sample/` holds all their rows for 100 random families, without titles, abstracts or addresses and with individual persons pseudonymised, to show the structure of the data. Both are written on TIP from the full files with `python data/make_sample.py`.
+
+### Tests
+
+Every indicator function has unit tests on small toy data with answers worked out by hand (`tests/`): fractional counting, CAGR and fading classes (Step 1); HHI, CR4/CR8, Gini, entry and subfield growth (Step 2); forward citations, cohort normalisation and the weighted-mean and RRF scores (Step 3); precision at k, the `prudent_top3` firm score, CPC areas and year roles (Step 4); quadrant boxes (Step 5); CPC main groups and RTA (Step 6). The tests load the functions directly from the committed notebooks and modules, so they check the code that produces the results. They need no PATSTAT access and run in a few seconds:
+
+```bash
+python -m pytest tests -q
+```
 
 ## Limitations
 
