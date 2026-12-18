@@ -1,0 +1,2 @@
+prompt_id,reviewer,disagreements_adjudicated,adjudicated_pertinente,llm_pertinente_checked,llm_pertinente_confirmed_final,confirmed_share_final,confirmed_CI95_low,confirmed_CI95_high,precision_2c_first_model,precision_second_model,precision_adjudicated,precision_adjudicated_low,precision_adjudicated_high
+22e63c620e,Riccardo Polazzi,8,2,27,21,0.7777777777777778,0.5924270453692919,0.8939290451059105,0.84,0.6029629629629629,0.6622222222222223,0.5139416362954335,0.7551432360847283

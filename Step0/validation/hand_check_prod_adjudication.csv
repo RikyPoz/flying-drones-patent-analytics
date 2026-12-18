@@ -1,0 +1,9 @@
+docdb_family_id,first_model_label,second_model_label,adjudicated_label,reason,reviewer
+71554436,pertinente,non_pertinente,non_pertinente,The drone only captures the images; the invention is the camera tracking and focusing method,Riccardo Polazzi
+89585914,pertinente,non_pertinente,pertinente,Positioning algorithm for the drone-mounted electro-optical system; a basic drone function usable in any field,Riccardo Polazzi
+75602116,pertinente,non_pertinente,non_pertinente,Image recognition of power lines; the drone only acquires the images,Riccardo Polazzi
+84698320,pertinente,non_pertinente,pertinente,"The drone is central to the method: it can leave at once, avoids traffic and needs no person to carry the AED",Riccardo Polazzi
+94743171,pertinente,non_pertinente,non_pertinente,Segmentation of lidar point clouds; the drone only supplies the data,Riccardo Polazzi
+65060012,pertinente,non_pertinente,non_pertinente,The images could be taken by other means; the drone is not essential,Riccardo Polazzi
+88794688,pertinente,non_pertinente,non_pertinente,"Doubtful case: the novelty is deep learning on images, which can also come from satellites; the drone only supplies data",Riccardo Polazzi
+94737572,pertinente,non_pertinente,non_pertinente,The drone only carries the imager; the text does not place the spraying device on the drone,Riccardo Polazzi
