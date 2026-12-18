@@ -93,6 +93,7 @@ The shared unit of analysis is the DOCDB patent family. Extraction and harmoniza
 ├── Step4/                         # Future score and predictive evaluation
 ├── Step5/                         # Magic Quadrant
 ├── Step6/                         # Strategic portfolio comparison
+├── run_all.py                     # One command: cleaned extracts → all tables and figures
 ├── requirements.txt               # Python dependencies
 └── README.md
 ```
@@ -187,7 +188,29 @@ Set data paths to your authorized working directory. Keep TEST and PROD selectio
 
 ## Reproducing the analysis
 
-Run notebooks in dependency order, using a fresh kernel for each stage. The following table reflects the integrated analytical snapshot.
+### One command
+
+Every table and figure is regenerated from the cleaned extracts with one command, run on TIP from the repository folder:
+
+```bash
+python -m pip install -r requirements.txt
+python run_all.py
+```
+
+`run_all.py` reads `config/sector.yaml`, checks that the Step 0 extracts of the configured `env` exist, and runs applicant name harmonization (`Step0/3b`) and Steps 1–6 in the order of the table below. Each notebook runs in a fresh kernel (papermill) from its own folder and is saved in place with its new outputs; tables and figures are written to the folders listed under [Generated data](#generated-data). The script stops at the first error and names the failing cell. A record of the run (commit, configuration version, duration of each notebook) is saved to `outputs/run_all_log.json`.
+
+| Command | Effect |
+| --- | --- |
+| `python run_all.py --list` | Show the plan and check the inputs without running anything |
+| `python run_all.py --from step4` | Resume from a stage after a failure, reusing earlier outputs |
+| `python run_all.py --only step5` | Run a single stage |
+| `python run_all.py --output-dir /home/jovyan/progetto/executed` | Save the executed notebooks there and leave the committed ones unchanged |
+
+Steps 1–4 still query PATSTAT for data outside the extracts (citations, firm size, first patent year) and cache the results next to their outputs, so the command requires the TIP environment. `Step3/2-RobustnessCore` reruns Step 3 on all and on core-only families. The Step 0 retrieval (query, SBERT scoring, LLM validation) and the extraction are not part of the command, since they require PATSTAT extraction, Colab and API credentials; their queries are versioned in `Step0/`.
+
+### Notebook order
+
+To run the notebooks one at a time instead, follow the dependency order below, using a fresh kernel for each stage. The following table reflects the integrated analytical snapshot.
 
 | Stage | Notebook | Main inputs and outputs |
 | --- | --- | --- |
