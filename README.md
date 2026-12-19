@@ -14,6 +14,7 @@ The results below are based on the integrated analytical snapshot (configuration
 
 ## Contents
 
+- [Answers to the client](#answers-to-the-client)
 - [Research objectives](#research-objectives)
 - [Analytical pipeline](#analytical-pipeline)
 - [Repository structure](#repository-structure)
@@ -23,6 +24,16 @@ The results below are based on the integrated analytical snapshot (configuration
 - [Reproducing the analysis](#reproducing-the-analysis)
 - [Limitations](#limitations)
 - [Academic context and data use](#academic-context-and-data-use)
+
+## Answers to the client
+
+Short answers to Leonardo's questions, from the saved outputs (details and caveats in the pitch deck and the technical appendix):
+
+- **Size and growth.** 118,448 DOCDB families (priority years 2000–2024). Drone patenting grew about six times faster than patenting overall: CAGR +30.1% vs +5.0% (families, 2005–2022).
+- **Where.** Chinese filings dominate: 66.5% of families once missing applicant countries are imputed (15.1% from applicant countries alone); the CN office receives 48.7% of applications.
+- **Segments.** Military uses, charging, aircraft manufacturing and maintenance (`B64F5`) and cargo handling (`B64D9`) are growing; toys, photography and remote control are fading.
+- **Competition.** A fragmented field: HHI 0.0012, CR4 4.8%. Most applicants entered after 2015.
+- **Recommendation.** Co-develop with **Zipline** now (niche player with a strong delivery portfolio) and take a minority stake if the pilot works; partner with the Leaders rather than buy them; keep **Aeronext** (Visionary) and Beta Air, Wingcopter and Pablo Air (no valid present score) on a watch list. These are screening results from patents, not acquisition decisions: business, legal and financial due diligence comes first.
 
 ## Research objectives
 
@@ -166,7 +177,7 @@ The Wide Core definition (`B64U`, `B64C`, `G05D1/`, `G08G5/`) flags families mat
 
 At patent level, the selected model improves AP by approximately 38% relative to the family-size baseline. The additional prior-art recency and `hot_growth` features improve AP from 0.310 (tutorial ingredients) to 0.340 in the reported ablation; the latest-cohort check (2020–2022) reports AP approximately 0.31 and ROC-AUC 0.68. Firm-level evaluation does not establish a statistically reliable improvement over patent-volume baselines.
 
-Relevance estimates (approximately 84% under GPT-based labeling and 60% after the Claude second-model check) describe retrieval quality under different model judgments. ROC-AUC describes predictive discrimination; AP summarizes precision–recall performance; Spearman correlation measures rank agreement. These measures answer different questions and are not interchangeable.
+Relevance (precision) is reported as 0.84 (GPT labels, 2c), 0.603 (Claude as second model) and 0.662 (the 8 disagreements decided by a team member): two model-dependent estimates plus an adjudicated one, not a range, describing retrieval quality under different judgments. ROC-AUC describes predictive discrimination; AP summarizes precision–recall performance; Spearman correlation measures rank agreement. These measures answer different questions and are not interchangeable.
 
 ## Getting started
 
@@ -180,7 +191,7 @@ cd flying-drones-patent-analytics
 python -m pip install -r requirements.txt
 ```
 
-Install packages within the intended environment and follow the notebook-specific setup cells where needed. The dependencies `cleanco==2.3`, `rapidfuzz==3.14.7` and `shap==0.54.1` are pinned in [requirements.txt](requirements.txt). The dependency file does not replace the managed TIP/PATSTAT client.
+Install packages within the intended environment before running the notebooks: they no longer install packages themselves (except the Colab notebook `1c`, which pins its two packages). The dependencies `cleanco==2.3`, `rapidfuzz==3.14.7` and `shap==0.54.1` are pinned in [requirements.txt](requirements.txt). The dependency file does not replace the managed TIP/PATSTAT client.
 
 ### Configuration
 
@@ -242,7 +253,7 @@ Every file and column of the extracts and harmonization outputs is described in 
 
 ### Tests
 
-Every indicator function has unit tests on small toy data with answers worked out by hand (`tests/`): fractional counting, CAGR and fading classes (Step 1); HHI, CR4/CR8, Gini, entry and subfield growth (Step 2); forward citations, cohort normalisation and the weighted-mean and RRF scores (Step 3); precision at k, the `prudent_top3` firm score, CPC areas and year roles (Step 4); quadrant boxes (Step 5); CPC main groups and RTA (Step 6). The tests load the functions directly from the committed notebooks and modules, so they check the code that produces the results. They need no PATSTAT access and run in a few seconds:
+The main indicator functions have unit tests (35 in all) on small toy data with answers worked out by hand (`tests/`): fractional counting, CAGR and fading classes (Step 1); HHI, CR4/CR8, Gini, entry and subfield growth (Step 2); forward citations, cohort normalisation and the weighted-mean and RRF scores (Step 3); precision at k, the `prudent_top3` firm score, CPC areas and year roles (Step 4); quadrant boxes (Step 5); CPC main groups and RTA (Step 6). The tests load the functions directly from the committed notebooks and modules, so they check the code that produces the results. They need no PATSTAT access and run in a few seconds:
 
 ```bash
 python -m pytest tests -q
