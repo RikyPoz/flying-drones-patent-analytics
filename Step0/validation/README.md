@@ -4,9 +4,9 @@ This folder holds the results of the validation of the Step 0 dataset: how many 
 
 The files are written by `Step0/2-DataValidation.ipynb`, which is run from the validation cell of `Step0/1-DataPreparation.ipynb` (`%run -i ./2-DataValidation.ipynb`), and by `Step0/2b-LLMHandCheck.ipynb`.
 
-All numbers below are on the **TEST** environment and will be refreshed on PROD.
+The results come from two environments. The SBERT filter and enrichment tests (first four rows) were run on **TEST** (earlier extraction); the enrichment decision was taken there and not repeated. The final dataset was validated on **PROD** in `2c-ProdValidation.ipynb` (files `prod_*.csv`): precision 0.84 (95% CI 0.76–0.90) on 100 sampled families. The LLM-label check (last row) covers both: the two-model check on PROD and the earlier November check on TEST.
 
-## Main results (TEST)
+## Main results (TEST and PROD)
 
 | Question | Answer | File |
 |---|---|---|
