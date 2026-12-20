@@ -33,7 +33,7 @@ Short answers to Leonardo's questions, from the saved outputs (details and cavea
 - **Where.** Chinese filings dominate: 66.5% of families once missing applicant countries are imputed (15.1% from applicant countries alone); the CN office receives 48.7% of applications.
 - **Segments.** Military uses, charging, aircraft manufacturing and maintenance (`B64F5`) and cargo handling (`B64D9`) are growing; toys, photography and remote control are fading.
 - **Competition.** A fragmented field: HHI 0.0012, CR4 4.8%. Most applicants entered after 2015.
-- **Recommendation.** Co-develop with **Zipline** now (niche player with a strong delivery portfolio) and take a minority stake if the pilot works; partner with the Leaders rather than buy them; keep **Aeronext** (Visionary) and Beta Air, Wingcopter and Pablo Air (no valid present score) on a watch list. These are screening results from patents, not acquisition decisions: business, legal and financial due diligence comes first.
+- **Recommendation.** Co-develop with **Zipline** now (niche player specialized in traffic control, G08G, which is Leonardo's U-space gap; it also runs delivery at scale) and take a minority stake if the pilot works; partner with the Leaders rather than buy them; keep **Aeronext** (Visionary) and Beta Air, Wingcopter and Pablo Air (no valid present score) on a watch list. These are screening results from patents, not acquisition decisions: business, legal and financial due diligence comes first.
 
 ## Research objectives
 
@@ -151,7 +151,7 @@ The strategic assessment compares Leonardo’s technology portfolio with candida
 
 ## Results and robustness
 
-The following indicators summarize the saved analytical outputs under configuration `v9`. They should be checked against the final submitted notebooks before release.
+The following indicators summarize the saved analytical outputs under configuration `v9`.
 
 | Indicator | Saved result |
 | --- | ---: |
@@ -186,8 +186,8 @@ Relevance (precision) is reported as 0.84 (GPT labels, 2c), 0.603 (Claude as sec
 Use an authorized EPO Technology Intelligence Platform (TIP) environment with PATSTAT access and a Python/Jupyter kernel supporting `epo.tipdata.patstat.PatstatClient`. Reproducing semantic-scoring and LLM-labeling experiments may require additional compute, authorized data transfer and API credentials. Cached reviewed judgments can be reused where appropriate.
 
 ```bash
-git clone https://github.com/RikyPoz/flying-drones-patent-analytics.git
-cd flying-drones-patent-analytics
+git clone https://github.com/polito-IM26/im26-pw-team-02.git
+cd im26-pw-team-02
 python -m pip install -r requirements.txt
 ```
 

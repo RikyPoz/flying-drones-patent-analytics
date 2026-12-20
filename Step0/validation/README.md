@@ -2,7 +2,7 @@
 
 This folder holds the results of the validation of the Step 0 dataset: how many of the selected patent families are really about flying drones, and whether the LLM we used to check them can be trusted.
 
-The files are written by `Step0/2-DataValidation.ipynb`, which is run from the validation cell of `Step0/1-DataPreparation.ipynb` (`%run -i ./2-DataValidation.ipynb`), and by `Step0/2b-LLMHandCheck.ipynb`.
+The files are written by `Step0/2-DataValidation.ipynb`, which is run from the validation cell of `Step0/1b-DataPreparation.ipynb` (`%run -i ./2-DataValidation.ipynb`), and by `Step0/2b-LLMHandCheck.ipynb`.
 
 The results come from two environments. The SBERT filter and enrichment tests (first four rows) were run on **TEST** (earlier extraction); the enrichment decision was taken there and not repeated. The final dataset was validated on **PROD** in `2c-ProdValidation.ipynb` (files `prod_*.csv`): precision 0.84 (95% CI 0.76–0.90) on 100 sampled families. The LLM-label check (last row) covers both: the two-model check on PROD and the earlier November check on TEST.
 
@@ -51,4 +51,4 @@ Rule for every hand label: *pertinente* only if the text states or clearly impli
 3. `enrichment_threshold_sweep` and `compare_dataset_options` / `enrichment_impact` are the enrichment tests. They are not called by `1-DataPreparation`; they were run once in a temporary cell and their results are the CSV files above.
 4. `2b-LLMHandCheck.ipynb` compares the LLM labels with the labels of a second model (Claude) on 30 families: precision 0.84 and 0.603 depending on the judge (two estimates, not a range), 0.662 after deciding the disagreements by hand. It makes no new calls to the first model.
 
-Cost: about 5 cents per 100 LLM calls; 425 calls so far. Re-runs are free thanks to the cache.
+Cost: about 5 cents per 100 LLM calls; all calls are stored in llm_cache.jsonl. Re-runs are free thanks to the cache.

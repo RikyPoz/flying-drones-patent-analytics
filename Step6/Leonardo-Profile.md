@@ -22,7 +22,7 @@ Client profile for Step 6 (recommendation) and the basis for the Leonardo O/T co
 
 - Strong in payloads, sensors and mission systems; weaker in airframes, small drones, swarms and autonomy. Test: Leonardo's families should cluster in sensor and electronics CPC classes rather than B64U airframe groups.
 - Likely acquisition gaps: software/autonomy and small or attritable drones.
-- **Tested in Step 6 §7 (16 Dec):** the gap hypotheses hold (see the Step 6 tab of the status doc and appendix A10).
+- **Tested in Step 6 §7 (16 Dec):** the gap hypotheses hold (see appendix A10).
 
 ## Step 6 arguments and risks (from the PEST)
 
