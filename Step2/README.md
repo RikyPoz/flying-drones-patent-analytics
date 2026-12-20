@@ -21,7 +21,7 @@ Use the current integrated project checkout and the same environment and configu
 
 1. Ensure Step 0 data preparation, extraction and name harmonization have completed for the selected environment.
 2. Check [`config/sector.yaml`](../config/sector.yaml). The production configuration (`v9`) uses `env: PROD`, priority years 2000–2025, and treats 2022 as the last complete year. The retrieval query ends in 2024.
-3. Open [`1-CompetitiveLandscape.ipynb`](1-CompetitiveLandscape.ipynb) in TIP, restart the Python kernel and run all cells in order. The notebook requires the project's Python dependencies and the EPO TIP PATSTAT client for historical queries; it also contains an `adjustText` installation cell.
+3. Open [`1-CompetitiveLandscape.ipynb`](1-CompetitiveLandscape.ipynb) in TIP, restart the Python kernel and run all cells in order. The notebook requires the project's Python dependencies and the EPO TIP PATSTAT client for historical queries. Install the dependencies first (`requirements.txt`, which pins `adjustText`): the notebook does not install packages itself.
 4. Check the printed coverage, filing-history coverage, firm eligibility and final output path. Save the executed notebook after a successful run.
 
 ### Inputs and data locations

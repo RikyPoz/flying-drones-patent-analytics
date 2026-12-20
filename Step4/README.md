@@ -30,7 +30,7 @@ Patent level: average precision (AP) on the 2016-19 test families. Firm level: S
 | multilevel model (firm effect) | 4 §3 | patent AP +0.007 here, −0.021 on 9 Dec data: unstable | not kept |
 | Model on the 2020-22 families | 3 §5 | AP 0.31 vs 0.19 family size, 0.15 random | **patent score validated** |
 | 5 aggregations of Tutorial 5, rule-based score | 3 §7 | best `sum` 0.34; `top3` 0.29; rules 0.11; volume **0.34** | none beats volume |
-| `top3 shrunk`, **`prudent top3`**, quality + volume | 3 §8 | 0.28 / **0.31** / 0.34 | `prudent_top3` adopted for robustness (not proven better) |
+| `top3 shrunk`, **`prudent top3`**, quality + volume | 3 §8 | 0.28 / **0.32** / 0.34 | `prudent_top3` adopted for robustness (not proven better) |
 | firm panel model (Poisson), with and without patent scores | 4 §2 | 0.34 / 0.38, not significant | not kept |
 | citations from leaders, their share, panel + leaders | 4 §4 | 0.23 / −0.06 / 0.35 | not kept |
 | links with Leonardo and its rivals | 4 §4 | 0.27 | not a forecast; descriptive input for Step 6 (fit with the client) |
